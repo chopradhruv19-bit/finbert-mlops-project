@@ -4,8 +4,7 @@ Load testing for the Sentiment Analysis API.
 
 import random
 
-from locust import HttpUser, task, between
-
+from locust import HttpUser, between, task
 
 SAMPLE_HEADLINES = [
     "The company reported record profits and raised its dividend.",

@@ -6,14 +6,13 @@ Run:
     python scripts/promote.py
 """
 
-import os
 import math
+import os
+
 import mlflow
 import yaml
-
 from dotenv import load_dotenv
 from mlflow.tracking import MlflowClient
-
 
 load_dotenv()
 

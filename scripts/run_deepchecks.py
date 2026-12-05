@@ -5,15 +5,15 @@ Run:
     python scripts/run_deepchecks.py
 """
 
+import math
 import os
 import sys
-import math
 
 import pandas as pd
 import yaml
-from dotenv import load_dotenv
 from deepchecks.nlp import TextData
-from deepchecks.nlp.checks import PropertyDrift, PredictionDrift
+from deepchecks.nlp.checks import PredictionDrift, PropertyDrift
+from dotenv import load_dotenv
 
 sys.path.insert(
     0,
@@ -22,7 +22,7 @@ sys.path.insert(
     )
 )
 
-from app.utils import load_classifier  # noqa: E402
+from app.utils import load_classifier
 
 load_dotenv()
 

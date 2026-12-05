@@ -79,7 +79,7 @@ jobs:
     needs: [test, deepchecks]
 
     outputs:
-      image: ${{ steps.build-image.outputs.image }}
+      image_tag: ${{ steps.build-image.outputs.image_tag }}
 
     steps:
       - uses: actions/checkout@v4
@@ -111,7 +111,7 @@ jobs:
           docker push "$IMAGE:$IMAGE_TAG"
           docker push "$IMAGE:latest"
 
-          echo "image=$IMAGE:$IMAGE_TAG" >> "$GITHUB_OUTPUT"
+          echo "image_tag=$IMAGE_TAG" >> "$GITHUB_OUTPUT"
 
   deploy:
     runs-on: ubuntu-latest
@@ -139,7 +139,7 @@ jobs:
         with:
           task-definition: task-definition.json
           container-name: ${{ env.CONTAINER_NAME }}
-          image: ${{ needs.build.outputs.image }}
+          image: ${{ secrets.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:${{ needs.build.outputs.image_tag }}
           environment-variables: |
             MODEL_SOURCE=huggingface
             HF_MODEL_ID=baptle/FinBERT_market_based

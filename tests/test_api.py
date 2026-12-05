@@ -5,7 +5,6 @@ Integration tests for the Sentiment Analysis API.
 import pytest
 from fastapi.testclient import TestClient
 
-
 VALID_SENTIMENTS = {
     "positive",
     "negative",

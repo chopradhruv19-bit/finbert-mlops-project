@@ -2,27 +2,23 @@
 Financial News Sentiment Prediction API.
 """
 
-import os
 import json
-import time
 import logging
-
-from datetime import datetime, timezone
+import os
+import time
 from contextlib import asynccontextmanager
+from datetime import UTC, datetime
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Response
-from pydantic import BaseModel
-
 from prometheus_client import (
+    CONTENT_TYPE_LATEST,
     Counter,
     Histogram,
     generate_latest,
-    CONTENT_TYPE_LATEST,
 )
-
+from pydantic import BaseModel
 from utils import load_classifier
-
 
 # Structured logging
 
@@ -37,7 +33,7 @@ logger = logging.getLogger("finbert-api")
 def log(level: str, message: str, **kwargs):
 
     entry = {
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": datetime.now(UTC).isoformat(),
         "level": level.upper(),
         "message": message,
         **kwargs,
@@ -291,5 +287,5 @@ if __name__ == "__main__":
     uvicorn.run(
         app,
         host=os.getenv("API_HOST", "0.0.0.0"),
-        port=int(os.getenv("API_PORT", 8000))
+        port=int(os.getenv("API_PORT", "8000"))
     )

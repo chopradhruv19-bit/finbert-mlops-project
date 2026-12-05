@@ -3,14 +3,12 @@ Evaluate FinBERT and register the model in MLflow.
 """
 
 import os
+
 import mlflow
 import mlflow.transformers
 import pandas as pd
-
 from dotenv import load_dotenv
 from mlflow.tracking import MlflowClient
-from smoke_test import download_and_patch_model
-
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
@@ -18,7 +16,7 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
 )
-
+from smoke_test import download_and_patch_model
 from transformers import pipeline
 
 load_dotenv()

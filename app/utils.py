@@ -1,8 +1,8 @@
-import os
 import json
+import os
 
-from transformers import pipeline
 from huggingface_hub import hf_hub_download
+from transformers import pipeline
 
 
 def patch_model_config(model_id):
